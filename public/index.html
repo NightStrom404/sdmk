@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KKI + SDMK API — NightStrom404</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 900px; margin: 40px auto; padding: 0 16px; background: #f8fafc; color: #0f172a; }
+  h1 { color: #0d47a1; }
+  .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 20px; margin-bottom: 16px; }
+  input, select, button { padding: 10px 12px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 14px; }
+  button { background: #0d47a1; color: #fff; border: none; cursor: pointer; }
+  button:hover { background: #0a3a85; }
+  pre { background: #0f172a; color: #e2e8f0; padding: 16px; border-radius: 8px; overflow: auto; font-size: 13px; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .label { font-size: 12px; color: #64748b; margin-bottom: 4px; display: block; }
+  .creator { font-size: 12px; color: #64748b; }
+</style>
+</head>
+<body>
+  <h1>KKI + SDMK API</h1>
+  <p class="creator">Creator: NightStrom404</p>
+
+  <div class="card">
+    <h2>1. Bypass Captcha</h2>
+    <div class="row">
+      <select id="captchaType">
+        <option value="search">Pencarian</option>
+        <option value="detail">Detail</option>
+      </select>
+      <button onclick="getCaptcha()">Ambil Captcha</button>
+    </div>
+    <pre id="captchaOut">-</pre>
+  </div>
+
+  <div class="card">
+    <h2>2. Cari Dokter</h2>
+    <div class="row">
+      <input id="nama" placeholder="Nama dokter" style="flex:1;min-width:200px">
+      <select id="profesi">
+        <option value="1100">Dokter</option>
+        <option value="3106">Dokter Spesialis Urologi</option>
+      </select>
+      <input id="captchaSearch" placeholder="Captcha pencarian" style="width:140px">
+      <button onclick="search()">Cari</button>
+    </div>
+    <pre id="searchOut">-</pre>
+  </div>
+
+  <div class="card">
+    <h2>3. Detail Dokter</h2>
+    <div class="row">
+      <input id="detailId" placeholder="ID dokter (dari hasil search)" style="flex:1">
+      <input id="captchaDetail" placeholder="Captcha detail" style="width:140px">
+      <button onclick="detail()">Ambil Detail</button>
+    </div>
+    <pre id="detailOut">-</pre>
+  </div>
+
+  <div class="card">
+    <h2>4. Profil SDMK</h2>
+    <div class="row">
+      <input id="str" placeholder="Nomor STR" style="flex:1">
+      <button onclick="sdmk()">Ambil SDMK</button>
+    </div>
+    <pre id="sdmkOut">-</pre>
+  </div>
+
+<script>
+const out = (id, data) => document.getElementById(id).textContent = JSON.stringify(data, null, 2);
+
+async function getCaptcha() {
+  const type = document.getElementById('captchaType').value;
+  const r = await fetch(`/api/bypass-captcha?type=${type}`);
+  out('captchaOut', await r.json());
+}
+
+async function search() {
+  const body = {
+    nama: document.getElementById('nama').value,
+    profesi: document.getElementById('profesi').value,
+    captcha: document.getElementById('captchaSearch').value,
+  };
+  const r = await fetch('/api/search', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+  out('searchOut', await r.json());
+}
+
+async function detail() {
+  const body = {
+    id: document.getElementById('detailId').value,
+    captcha: document.getElementById('captchaDetail').value,
+  };
+  const r = await fetch('/api/detail', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+  out('detailOut', await r.json());
+}
+
+async function sdmk() {
+  const str = document.getElementById('str').value;
+  const r = await fetch(`/api/sdmk?str=${encodeURIComponent(str)}`);
+  out('sdmkOut', await r.json());
+}
+</script>
+</body>
+</html>
