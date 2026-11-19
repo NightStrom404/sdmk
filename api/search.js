@@ -1,44 +1,36 @@
 // api/search.js
 const { KKI_BASE, KKI_HEADERS, createSession, sendJson, extractIdFromHtml } = require('./_lib');
-const { createWorker } = require('tesseract.js');
-
-let workerPromise = null;
-async function getWorker() {
-  if (!workerPromise) workerPromise = createWorker('eng', 1, { workerBlobURL: false, logger: () => {} });
-  return workerPromise;
-}
-async function ocr(buf) {
-  const w = await getWorker();
-  const { data } = await w.recognize(buf);
-  return (data.text || '').replace(/[^A-Za-z0-9]/g, '');
-}
+const { ocrCaptcha } = require('./_ocr');
 
 module.exports = async (req, res) => {
   if (req.method === 'OPTIONS') return sendJson(res, 200, {});
+  const nama = (req.query.nama || '').trim();
+  const profesi = (req.query.profesi || '1100').toString();
   
-  const nama = (req.query.nama || (req.body && req.body.nama) || '').trim();
-  const profesi = (req.query.profesi || (req.body && req.body.profesi) || '1100').toString();
   if (!nama) return sendJson(res, 400, { creator: 'NightStrom404', error: 'Parameter "nama" wajib diisi.' });
 
   try {
     const session = createSession();
-    let captcha = '';
+    let captchaCode = '';
     
-    // OCR Captcha Pencarian (max 5x coba)
+    // Coba OCR sampai 5 kali, tapi stop jika timeout mendekati 8 detik
+    const startTime = Date.now();
     for (let i = 0; i < 5; i++) {
+      if (Date.now() - startTime > 7000) break; // Cegah Vercel Timeout 10s
+      
       const r = await session.get(KKI_BASE + '/cek_dokter/refresh_captcha', { headers: KKI_HEADERS });
       if (r.status === 200 && r.data.captcha) {
-        const buf = Buffer.from(r.data.captcha.split(',')[1], 'base64');
-        captcha = await ocr(buf);
-        if (captcha.length >= 3) break;
+        const code = await ocrCaptcha(r.data.captcha);
+        if (code.length >= 3) { captchaCode = code; break; }
       }
     }
-    if (!captcha) return sendJson(res, 502, { creator: 'NightStrom404', error: 'OCR captcha gagal.' });
+    
+    if (!captchaCode) return sendJson(res, 502, { creator: 'NightStrom404', error: 'Gagal OCR Captcha.' });
 
     const body = new URLSearchParams({
       draw: '1', start: '0', length: '100',
       'columns[0][data]': '0', 'columns[1][data]': '1', 'columns[2][data]': '2',
-      nama, jenis: '1', tipe: 'nama', profesi, captcha,
+      nama, jenis: '1', tipe: 'nama', profesi, captcha: captchaCode,
     }).toString();
 
     const r = await session.post(KKI_BASE + '/cek_dokter/search', body, {
