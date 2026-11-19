@@ -3,257 +3,218 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KKI + SDMK API — NightStrom404</title>
+<title>KKI + SDMK API</title>
 <style>
-  :root {
-    --primary: #0d47a1; --primary-dark: #0a3a85; --accent: #1976d2;
-    --bg: #f8fafc; --card: #fff; --border: #e2e8f0;
-    --text: #0f172a; --muted: #64748b;
-    --success: #16a34a; --danger: #dc2626; --warning: #f59e0b;
-  }
+  :root { --primary: #0d47a1; --accent: #1976d2; --bg: #f8fafc; --card: #fff; --border: #e2e8f0; --muted: #64748b; }
   * { box-sizing: border-box; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    max-width: 800px; margin: 0 auto; padding: 24px 16px 60px;
-    background: var(--bg); color: var(--text); line-height: 1.5;
-  }
-  header {
-    display: flex; align-items: center; justify-content: space-between;
-    margin-bottom: 24px; padding-bottom: 16px; border-bottom: 2px solid var(--border);
-    flex-wrap: wrap; gap: 12px;
-  }
+  body { font-family: system-ui, sans-serif; max-width: 800px; margin: 0 auto; padding: 24px 16px 60px; background: var(--bg); color: #0f172a; }
+  header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--border); padding-bottom: 16px; margin-bottom: 24px; }
   h1 { color: var(--primary); margin: 0; font-size: 24px; }
-  .creator {
-    font-size: 12px; color: var(--muted); background: #e0e7ff;
-    padding: 4px 10px; border-radius: 999px; font-weight: 600;
-  }
-  .card {
-    background: var(--card); border: 1px solid var(--border);
-    border-radius: 12px; padding: 20px; margin-bottom: 16px;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-  }
-  .card h2 { margin: 0 0 14px; font-size: 16px; color: var(--primary); display: flex; align-items: center; gap: 8px; }
-  .badge { font-size: 11px; background: var(--accent); color: #fff; padding: 2px 8px; border-radius: 999px; }
+  .creator { font-size: 12px; background: #e0e7ff; padding: 4px 10px; border-radius: 999px; font-weight: 600; color: var(--muted); }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
   .row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
-  input, select, button {
-    padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border);
-    font-size: 14px; font-family: inherit; background: #fff; color: var(--text);
-  }
-  input:focus, select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(25,118,210,0.15); }
-  input[type="number"] { width: 80px; }
-  button {
-    background: var(--primary); color: #fff; border: none; cursor: pointer;
-    font-weight: 600; transition: background 0.15s; white-space: nowrap;
-  }
-  button:hover:not(:disabled) { background: var(--primary-dark); }
+  input, select, button { padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); font-size: 14px; font-family: inherit; }
+  input:focus, select:focus { outline: none; border-color: var(--accent); }
+  button { background: var(--primary); color: #fff; border: none; cursor: pointer; font-weight: 600; transition: 0.15s; }
+  button:hover:not(:disabled) { background: #0a3a85; }
   button:disabled { background: #94a3b8; cursor: not-allowed; }
   .status { display: none; padding: 10px 14px; border-radius: 8px; font-size: 13px; margin: 12px 0; font-weight: 500; }
   .status.show { display: block; }
   .status.loading { background: #dbeafe; color: #1e40af; border-left: 4px solid var(--accent); }
-  .status.success { background: #dcfce7; color: #166534; border-left: 4px solid var(--success); }
-  .status.error { background: #fee2e2; color: #991b1b; border-left: 4px solid var(--danger); }
-  .status.warn { background: #fef3c7; color: #92400e; border-left: 4px solid var(--warning); }
-  .spinner {
-    display: inline-block; width: 12px; height: 12px; border: 2px solid currentColor;
-    border-top-color: transparent; border-radius: 50%; animation: spin 0.7s linear infinite;
-    margin-right: 6px; vertical-align: -2px;
-  }
+  .status.success { background: #dcfce7; color: #166534; border-left: 4px solid #16a34a; }
+  .status.error { background: #fee2e2; color: #991b1b; border-left: 4px solid #dc2626; }
+  .spinner { display: inline-block; width: 12px; height: 12px; border: 2px solid currentColor; border-top-color: transparent; border-radius: 50%; animation: spin 0.7s linear infinite; margin-right: 6px; vertical-align: -2px; }
   @keyframes spin { to { transform: rotate(360deg); } }
-  .foto-wrap { display: none; margin: 16px 0; text-align: center; }
+  .hasil-list { display: none; flex-direction: column; gap: 8px; margin-top: 16px; }
+  .hasil-list.show { display: flex; }
+  .hasil-item { display: flex; padding: 12px 16px; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; cursor: pointer; transition: 0.1s; font-size: 15px; }
+  .hasil-item:hover { background: #eff6ff; border-color: var(--accent); }
+  .hasil-item .idx { font-weight: bold; color: var(--accent); margin-right: 12px; }
+  
+  .foto-wrap { display: none; text-align: center; margin-bottom: 20px; }
   .foto-wrap.show { display: block; }
-  .foto-wrap img {
-    width: 160px; height: 160px; object-fit: cover; border-radius: 50%;
-    border: 4px solid var(--accent); box-shadow: 0 4px 12px rgba(25,118,210,0.25);
-  }
-  .result-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 16px; display: none; }
+  .foto-wrap img { width: 140px; height: 140px; border-radius: 50%; object-fit: cover; border: 4px solid var(--accent); }
+  
+  .result-card { display: none; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-top: 16px; }
   .result-card.show { display: block; }
-  .result-header {
-    background: var(--primary); color: #fff; padding: 14px 20px; font-weight: 700;
-    font-size: 15px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
-  }
-  .result-header .pill { font-size: 11px; background: rgba(255,255,255,0.2); padding: 3px 10px; border-radius: 999px; }
-  .result-body { padding: 20px; }
-  .section-title { font-size: 13px; font-weight: 700; color: var(--primary); background: #eff6ff; padding: 8px 12px; border-radius: 6px; margin: 16px 0 8px; }
+  .result-header { background: var(--primary); color: #fff; padding: 14px 20px; font-weight: bold; display: flex; justify-content: space-between; }
+  .result-body { padding: 20px; background: #fff; }
+  .section-title { font-size: 13px; font-weight: bold; color: var(--primary); background: #eff6ff; padding: 8px 12px; border-radius: 6px; margin: 16px 0 8px; }
   .section-title:first-child { margin-top: 0; }
   .kv { display: grid; grid-template-columns: 160px 1fr; gap: 8px; padding: 8px 0; border-bottom: 1px dashed var(--border); font-size: 14px; }
-  .kv:last-child { border-bottom: none; }
   .kv .k { color: var(--muted); font-weight: 600; font-size: 13px; }
-  .kv .v { color: var(--text); word-break: break-word; }
-  .empty { color: var(--muted); font-style: italic; font-size: 13px; padding: 8px 0; }
-  pre { background: #0f172a; color: #e2e8f0; padding: 16px; border-radius: 10px; overflow: auto; font-size: 12px; max-height: 400px; margin: 12px 0 0; display: none; }
-  pre.show { display: block; }
-  .toggle-raw { background: transparent; border: none; color: var(--accent); cursor: pointer; font-size: 12px; padding: 6px 0; font-weight: 600; }
-  .hasil-list { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; display: none; }
-  .hasil-list.show { display: flex; }
-  .hasil-item { display: flex; align-items: center; padding: 10px 14px; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; cursor: pointer; }
-  .hasil-item:hover { background: #eff6ff; border-color: var(--accent); }
-  .hasil-item.selected { background: #dbeafe; border-color: var(--primary); font-weight: 600; }
-  .hasil-item .idx { font-size: 11px; color: var(--muted); background: #e2e8f0; padding: 2px 8px; border-radius: 999px; margin-right: 10px; }
-  @media (max-width: 600px) { .kv { grid-template-columns: 1fr; } }
+  .empty { color: var(--muted); font-style: italic; font-size: 13px; }
 </style>
 </head>
 <body>
 
 <header>
-  <h1>🩺 KKI + SDMK API</h1>
+  <h1>🩺 KKI + SDMK</h1>
   <span class="creator">by NightStrom404</span>
 </header>
 
-<div class="card">
-  <h2>Cari Dokter <span class="badge">tanpa captcha manual</span></h2>
+<!-- STEP 1: CARI NAMA -->
+<div class="card" id="step1">
+  <h2>Cari Dokter</h2>
   <div class="row">
-    <input id="autoNama" placeholder="Nama dokter (contoh: diki)" style="flex:1;min-width:200px">
-    <select id="autoProfesi">
+    <input id="nama" placeholder="Nama dokter (contoh: diki)" style="flex:1">
+    <select id="profesi">
       <option value="1100">Dokter</option>
       <option value="3106">Dokter Spesialis Urologi</option>
     </select>
-    <input id="autoPilih" type="number" min="0" value="0" title="0 = hasil pertama">
-    <button id="autoBtn" onclick="autoSearch()">Cari & Ambil Semua</button>
+    <button id="btnSearch" onclick="doSearch()">Cari</button>
   </div>
-  
-  <div id="autoStatus" class="status"></div>
-
-  <!-- Daftar Hasil Pencarian -->
-  <div id="autoHasil" class="hasil-list"></div>
-
-  <!-- Foto Profil -->
-  <div id="autoFotoWrap" class="foto-wrap">
-    <img id="autoFoto" alt="Foto Profil">
-  </div>
-
-  <!-- Kartu Hasil Render -->
-  <div id="autoResult" class="result-card">
-    <div class="result-header">
-      <span id="autoResultName">-</span>
-      <span class="pill" id="autoResultPill">-</span>
-    </div>
-    <div class="result-body" id="autoResultBody"></div>
-  </div>
-
-  <button class="toggle-raw" onclick="document.getElementById('autoRaw').classList.toggle('show')">▼ Lihat JSON mentah</button>
-  <pre id="autoRaw"></pre>
+  <div id="statusSearch" class="status"></div>
+  <div id="hasilList" class="hasil-list"></div>
 </div>
 
-<div style="text-align:center; padding: 24px 0; color: #64748b; font-size: 12px; margin-top: 40px; border-top: 1px solid #e2e8f0;">
-  Dibuat oleh <strong style="color: #0d47a1;">NightStrom404</strong> · API ini hanya untuk keperluan edukasi
+<!-- STEP 2: HASIL (Tersembunyi dulu) -->
+<div class="card" id="step2" style="display: none;">
+  <div id="statusDetail" class="status"></div>
+  
+  <div id="fotoWrap" class="foto-wrap">
+    <img id="fotoImg" alt="Foto">
+  </div>
+
+  <div id="resultCard" class="result-card">
+    <div class="result-header">
+      <span id="resName">-</span>
+      <span id="resStr">-</span>
+    </div>
+    <div class="result-body" id="resBody"></div>
+  </div>
+</div>
+
+<div style="text-align:center; margin-top:40px; font-size:12px; color:#64748b;">
+  Dibuat oleh <strong>NightStrom404</strong>
 </div>
 
 <script>
-function setStatus(type, msg) {
-  const el = document.getElementById('autoStatus');
+function setStatus(id, type, msg) {
+  const el = document.getElementById(id);
   el.className = 'status show ' + type;
-  if (type === 'loading') {
-    el.innerHTML = `<span class="spinner"></span>${msg}`;
-  } else {
-    el.textContent = msg;
-  }
+  el.innerHTML = type === 'loading' ? `<span class="spinner"></span>${msg}` : msg;
 }
 
 function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
-function buildResultHTML(detailKki, sdmk) {
+function renderSections(kki, sdmk) {
   let html = '';
-  const renderSection = (title, obj) => {
-    if (!obj || Object.keys(obj).length === 0) {
-      return `<div class="section-title">${title}</div><div class="empty">Data tidak tersedia</div>`;
-    }
+  const build = (title, obj) => {
+    if (!obj || Object.keys(obj).length === 0) return `<div class="section-title">${title}</div><div class="empty">Data tidak tersedia</div>`;
     let s = `<div class="section-title">${title}</div>`;
     for (const [k, v] of Object.entries(obj)) {
       s += `<div class="kv"><div class="k">${escapeHtml(k)}</div><div class="v">${escapeHtml(String(v || '-'))}</div></div>`;
     }
     return s;
   };
-  html += renderSection('DATA KKI', detailKki);
-  html += renderSection('PROFIL SDMK (SATUSEHAT)', sdmk);
+  if (kki) html += build('DATA KKI', kki);
+  if (sdmk) html += build('PROFIL SDMK', sdmk);
   return html;
 }
 
-function renderHasilList(results, currentPilih) {
-  const el = document.getElementById('autoHasil');
-  if (!results || results.length === 0) {
-    el.classList.remove('show');
-    return;
-  }
-  el.innerHTML = '';
-  el.classList.add('show');
-  
-  results.forEach((r, i) => {
-    const item = document.createElement('div');
-    item.className = 'hasil-item' + (i === currentPilih ? ' selected' : '');
-    item.innerHTML = `<span class="idx">${i}</span><span class="nama">${escapeHtml(r.nama)}</span>`;
-    item.onclick = () => {
-      document.getElementById('autoPilih').value = i;
-      autoSearch(); // Fetch ulang dengan index baru
-    };
-    el.appendChild(item);
-  });
-}
+// ==========================================
+// STEP 1: SEARCH
+// ==========================================
+async function doSearch() {
+  const nama = document.getElementById('nama').value.trim();
+  const profesi = document.getElementById('profesi').value;
+  if (!nama) return alert('Isi nama dokter');
 
-async function autoSearch() {
-  const nama = document.getElementById('autoNama').value.trim();
-  const profesi = document.getElementById('autoProfesi').value;
-  const pilih = document.getElementById('autoPilih').value || 0;
-  
-  if (!nama) {
-    setStatus('warn', 'Masukkan nama dokter dulu.');
-    return;
-  }
-
-  const btn = document.getElementById('autoBtn');
+  const btn = document.getElementById('btnSearch');
   btn.disabled = true;
-  btn.textContent = 'Memproses...';
-  setStatus('loading', 'Mengambil captcha, OCR, search, detail, SDMK... (20-50 detik)');
-  
-  document.getElementById('autoResult').classList.remove('show');
-  document.getElementById('autoFotoWrap').classList.remove('show');
-  document.getElementById('autoHasil').classList.remove('show');
-  document.getElementById('autoRaw').classList.remove('show');
+  setStatus('statusSearch', 'loading', 'Mencari & OCR Captcha... (~5 detik)');
+  document.getElementById('hasilList').classList.remove('show');
+  document.getElementById('step2').style.display = 'none';
 
   try {
-    const r = await fetch(`/api/auto?nama=${encodeURIComponent(nama)}&profesi=${profesi}&pilih=${pilih}`);
-    
-    // CEK JIKA SERVER VERCEL CRASH (Teks HTML, bukan JSON)
+    const r = await fetch(`/api/search?nama=${encodeURIComponent(nama)}&profesi=${profesi}`);
     const text = await r.text();
     let json;
-    try {
-      json = JSON.parse(text);
-    } catch (err) {
-      throw new Error("Server Vercel Crash/Timeout: " + text.substring(0, 100) + "...");
-    }
+    try { json = JSON.parse(text); } catch { throw new Error("Vercel Timeout / Crash"); }
 
-    if (json.error) {
-      setStatus('error', '❌ ' + json.error);
-      return;
-    }
+    if (json.error) throw new Error(json.error);
 
-    renderHasilList(json.semua_hasil, parseInt(pilih));
+    setStatus('statusSearch', 'success', `✓ Ditemukan ${json.total} hasil. Pilih salah satu:`);
+    
+    const list = document.getElementById('hasilList');
+    list.innerHTML = '';
+    list.classList.add('show');
 
-    if (json.foto_base64) {
-      document.getElementById('autoFoto').src = 'data:image/jpeg;base64,' + json.foto_base64;
-      document.getElementById('autoFotoWrap').classList.add('show');
-    }
+    json.results.forEach((item) => {
+      const div = document.createElement('div');
+      div.className = 'hasil-item';
+      div.innerHTML = `<span class="idx">•</span> <span>${escapeHtml(item.nama)}</span>`;
+      div.onclick = () => doDetail(item.id, item.nama);
+      list.appendChild(div);
+    });
 
-    document.getElementById('autoResultName').textContent = json.detail_kki.nama || json.selected.nama;
-    document.getElementById('autoResultPill').textContent = `STR: ${json.str || '-'}`;
-    document.getElementById('autoResultBody').innerHTML = buildResultHTML(json.detail_kki, json.sdmk);
-    document.getElementById('autoResult').classList.add('show');
-
-    document.getElementById('autoRaw').textContent = JSON.stringify(json, null, 2);
-
-    setStatus('success', `✓ Selesai. ${json.total_hasil} hasil ditemukan, dipilih index ${pilih}: ${json.selected.nama}`);
   } catch (e) {
-    setStatus('error', '❌ ' + e.message);
+    setStatus('statusSearch', 'error', '❌ ' + e.message);
   } finally {
     btn.disabled = false;
-    btn.textContent = 'Cari & Ambil Semua';
   }
 }
 
-// Bind Enter key
-document.getElementById('autoNama').addEventListener('keydown', e => { if (e.key === 'Enter') autoSearch(); });
-document.getElementById('autoPilih').addEventListener('keydown', e => { if (e.key === 'Enter') autoSearch(); });
+// ==========================================
+// STEP 2: DETAIL + SDMK
+// ==========================================
+async function doDetail(id, nama) {
+  // Tampilkan step 2
+  document.getElementById('step2').style.display = 'block';
+  document.getElementById('statusSearch').classList.remove('show');
+  document.getElementById('resName').textContent = nama;
+  document.getElementById('resStr').textContent = 'Memuat...';
+  document.getElementById('resBody').innerHTML = '';
+  document.getElementById('resultCard').classList.remove('show');
+  document.getElementById('fotoWrap').classList.remove('show');
+  
+  setStatus('statusDetail', 'loading', 'Mengambil Detail KKI & Verifikasi Captcha... (~5 detik)');
+
+  try {
+    // 1. Ambil Detail
+    const rDetail = await fetch(`/api/detail?id=${encodeURIComponent(id)}`);
+    const tDetail = await rDetail.text();
+    let jDetail;
+    try { jDetail = JSON.parse(tDetail); } catch { throw new Error("Vercel Timeout saat ambil detail"); }
+    
+    if (jDetail.error) throw new Error(jDetail.error);
+
+    // Update UI sementara
+    document.getElementById('resStr').textContent = jDetail.str || 'STR Tidak Ditemukan';
+    document.getElementById('resBody').innerHTML = renderSections(jDetail.detail, null);
+    document.getElementById('resultCard').classList.add('show');
+
+    // 2. Jika STR ada, lanjut ke SDMK
+    if (jDetail.str) {
+      setStatus('statusDetail', 'loading', 'Mengambil Profil SDMK & Foto...');
+      
+      const rSdmk = await fetch(`/api/sdmk?str=${encodeURIComponent(jDetail.str)}`);
+      const tSdmk = await rSdmk.text();
+      let jSdmk;
+      try { jSdmk = JSON.parse(tSdmk); } catch { throw new Error("Vercel Timeout saat ambil SDMK"); }
+
+      if (!jSdmk.error) {
+        // Tampilkan Foto
+        if (jSdmk.foto_base64) {
+          document.getElementById('fotoImg').src = 'data:image/jpeg;base64,' + jSdmk.foto_base64;
+          document.getElementById('fotoWrap').classList.add('show');
+        }
+        // Append SDMK ke body
+        document.getElementById('resBody').innerHTML = renderSections(jDetail.detail, jSdmk.data);
+      }
+    }
+
+    setStatus('statusDetail', 'success', '✓ Selesai!');
+
+  } catch (e) {
+    setStatus('statusDetail', 'error', '❌ ' + e.message);
+  }
+}
+
+document.getElementById('nama').addEventListener('keydown', e => { if(e.key==='Enter') doSearch(); });
 </script>
 </body>
 </html>
