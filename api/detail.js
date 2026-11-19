@@ -1,35 +1,24 @@
 // api/detail.js
 const cheerio = require('cheerio');
 const { KKI_BASE, KKI_HEADERS, createSession, sendJson } = require('./_lib');
-const { createWorker } = require('tesseract.js');
-
-let workerPromise = null;
-async function getWorker() {
-  if (!workerPromise) workerPromise = createWorker('eng', 1, { workerBlobURL: false, logger: () => {} });
-  return workerPromise;
-}
-async function ocr(buf) {
-  const w = await getWorker();
-  const { data } = await w.recognize(buf);
-  return (data.text || '').replace(/[^A-Za-z0-9]/g, '');
-}
+const { ocrCaptcha } = require('./_ocr');
 
 module.exports = async (req, res) => {
   if (req.method === 'OPTIONS') return sendJson(res, 200, {});
-  
-  const id = (req.query.id || (req.body && req.body.id) || '').toString().trim();
+  const id = (req.query.id || '').trim();
   if (!id) return sendJson(res, 400, { creator: 'NightStrom404', error: 'Parameter "id" wajib diisi.' });
 
   try {
     const session = createSession();
     let verified = false;
+    const startTime = Date.now();
 
-    // OCR Captcha Detail + Verifikasi (max 5x)
     for (let i = 0; i < 5; i++) {
+      if (Date.now() - startTime > 7000) break; // Cegah timeout
+
       const r = await session.get(KKI_BASE + '/cek_dokter/refresh_captchav2', { headers: KKI_HEADERS });
       if (r.status === 200 && r.data.captchav2) {
-        const buf = Buffer.from(r.data.captchav2.split(',')[1], 'base64');
-        const code = await ocr(buf);
+        const code = await ocrCaptcha(r.data.captchav2);
         if (code.length >= 3) {
           const v = await session.post(KKI_BASE + '/cekdokter/verify_captcha', new URLSearchParams({ captcha: code }).toString(), {
             headers: { ...KKI_HEADERS, 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' },
@@ -40,7 +29,6 @@ module.exports = async (req, res) => {
     }
     if (!verified) return sendJson(res, 502, { creator: 'NightStrom404', error: 'Gagal verifikasi captcha detail.' });
 
-    // Ambil Detail
     const body = new URLSearchParams({ id }).toString();
     const r = await session.post(KKI_BASE + '/cek_dokter/detail_dokter', body, {
       headers: { ...KKI_HEADERS, 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' },
@@ -48,7 +36,6 @@ module.exports = async (req, res) => {
 
     if (r.status !== 200) return sendJson(res, 502, { creator: 'NightStrom404', error: 'Gagal ambil detail.' });
 
-    // Parse HTML
     const $ = cheerio.load(r.data);
     const data = {};
     const nama = $('h5.sdmk-name').first().text().trim();
