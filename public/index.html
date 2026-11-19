@@ -6,354 +6,90 @@
 <title>KKI + SDMK API — NightStrom404</title>
 <style>
   :root {
-    --primary: #0d47a1;
-    --primary-dark: #0a3a85;
-    --accent: #1976d2;
-    --bg: #f8fafc;
-    --card: #ffffff;
-    --border: #e2e8f0;
-    --text: #0f172a;
-    --muted: #64748b;
-    --success: #16a34a;
-    --danger: #dc2626;
-    --warning: #f59e0b;
+    --primary: #0d47a1; --primary-dark: #0a3a85; --accent: #1976d2;
+    --bg: #f8fafc; --card: #fff; --border: #e2e8f0;
+    --text: #0f172a; --muted: #64748b;
+    --success: #16a34a; --danger: #dc2626; --warning: #f59e0b;
   }
   * { box-sizing: border-box; }
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
-    max-width: 1000px;
-    margin: 0 auto;
-    padding: 24px 16px 60px;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.5;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    max-width: 800px; margin: 0 auto; padding: 24px 16px 60px;
+    background: var(--bg); color: var(--text); line-height: 1.5;
   }
   header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 24px;
-    padding-bottom: 16px;
-    border-bottom: 2px solid var(--border);
-    flex-wrap: wrap;
-    gap: 12px;
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 24px; padding-bottom: 16px; border-bottom: 2px solid var(--border);
+    flex-wrap: wrap; gap: 12px;
   }
-  h1 {
-    color: var(--primary);
-    margin: 0;
-    font-size: 24px;
-  }
+  h1 { color: var(--primary); margin: 0; font-size: 24px; }
   .creator {
-    font-size: 12px;
-    color: var(--muted);
-    background: #e0e7ff;
-    padding: 4px 10px;
-    border-radius: 999px;
-    font-weight: 600;
+    font-size: 12px; color: var(--muted); background: #e0e7ff;
+    padding: 4px 10px; border-radius: 999px; font-weight: 600;
   }
-  .tabs {
-    display: flex;
-    gap: 4px;
-    margin-bottom: 20px;
-    border-bottom: 2px solid var(--border);
-  }
-  .tab {
-    padding: 10px 18px;
-    background: transparent;
-    border: none;
-    border-bottom: 3px solid transparent;
-    cursor: pointer;
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--muted);
-    transition: all 0.15s;
-  }
-  .tab:hover { color: var(--primary); }
-  .tab.active {
-    color: var(--primary);
-    border-bottom-color: var(--primary);
-  }
-  .panel { display: none; }
-  .panel.active { display: block; }
   .card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 20px;
-    margin-bottom: 16px;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px; margin-bottom: 16px;
     box-shadow: 0 1px 3px rgba(0,0,0,0.04);
   }
-  .card h2 {
-    margin: 0 0 14px;
-    font-size: 16px;
-    color: var(--primary);
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .card h2 .badge {
-    font-size: 11px;
-    background: var(--accent);
-    color: #fff;
-    padding: 2px 8px;
-    border-radius: 999px;
-    font-weight: 600;
-  }
-  .row {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    margin-bottom: 12px;
-  }
+  .card h2 { margin: 0 0 14px; font-size: 16px; color: var(--primary); display: flex; align-items: center; gap: 8px; }
+  .badge { font-size: 11px; background: var(--accent); color: #fff; padding: 2px 8px; border-radius: 999px; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
   input, select, button {
-    padding: 10px 12px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    font-size: 14px;
-    font-family: inherit;
-    background: #fff;
-    color: var(--text);
+    padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border);
+    font-size: 14px; font-family: inherit; background: #fff; color: var(--text);
   }
-  input:focus, select:focus {
-    outline: none;
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.15);
-  }
-  input[type="number"] { width: 100px; }
+  input:focus, select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(25,118,210,0.15); }
+  input[type="number"] { width: 80px; }
   button {
-    background: var(--primary);
-    color: #fff;
-    border: none;
-    cursor: pointer;
-    font-weight: 600;
-    transition: background 0.15s;
-    white-space: nowrap;
+    background: var(--primary); color: #fff; border: none; cursor: pointer;
+    font-weight: 600; transition: background 0.15s; white-space: nowrap;
   }
   button:hover:not(:disabled) { background: var(--primary-dark); }
-  button:disabled {
-    background: #94a3b8;
-    cursor: not-allowed;
-  }
-  button.secondary {
-    background: #fff;
-    color: var(--primary);
-    border: 1px solid var(--primary);
-  }
-  button.secondary:hover:not(:disabled) {
-    background: #eff6ff;
-  }
-  button.small { padding: 6px 10px; font-size: 12px; }
-
-  .status {
-    display: none;
-    padding: 10px 14px;
-    border-radius: 8px;
-    font-size: 13px;
-    margin: 12px 0;
-    font-weight: 500;
-  }
+  button:disabled { background: #94a3b8; cursor: not-allowed; }
+  .status { display: none; padding: 10px 14px; border-radius: 8px; font-size: 13px; margin: 12px 0; font-weight: 500; }
   .status.show { display: block; }
   .status.loading { background: #dbeafe; color: #1e40af; border-left: 4px solid var(--accent); }
   .status.success { background: #dcfce7; color: #166534; border-left: 4px solid var(--success); }
-  .status.error   { background: #fee2e2; color: #991b1b; border-left: 4px solid var(--danger); }
-  .status.warn    { background: #fef3c7; color: #92400e; border-left: 4px solid var(--warning); }
-
+  .status.error { background: #fee2e2; color: #991b1b; border-left: 4px solid var(--danger); }
+  .status.warn { background: #fef3c7; color: #92400e; border-left: 4px solid var(--warning); }
   .spinner {
-    display: inline-block;
-    width: 12px;
-    height: 12px;
-    border: 2px solid currentColor;
-    border-top-color: transparent;
-    border-radius: 50%;
-    animation: spin 0.7s linear infinite;
-    margin-right: 6px;
-    vertical-align: -2px;
+    display: inline-block; width: 12px; height: 12px; border: 2px solid currentColor;
+    border-top-color: transparent; border-radius: 50%; animation: spin 0.7s linear infinite;
+    margin-right: 6px; vertical-align: -2px;
   }
   @keyframes spin { to { transform: rotate(360deg); } }
-
-  .foto-wrap {
-    display: none;
-    margin: 16px 0;
-    text-align: center;
-  }
+  .foto-wrap { display: none; margin: 16px 0; text-align: center; }
   .foto-wrap.show { display: block; }
   .foto-wrap img {
-    width: 160px;
-    height: 160px;
-    object-fit: cover;
-    border-radius: 50%;
-    border: 4px solid var(--accent);
-    box-shadow: 0 4px 12px rgba(25, 118, 210, 0.25);
+    width: 160px; height: 160px; object-fit: cover; border-radius: 50%;
+    border: 4px solid var(--accent); box-shadow: 0 4px 12px rgba(25,118,210,0.25);
   }
-
-  .result-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    overflow: hidden;
-    margin-bottom: 16px;
-    display: none;
-  }
+  .result-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 16px; display: none; }
   .result-card.show { display: block; }
   .result-header {
-    background: var(--primary);
-    color: #fff;
-    padding: 14px 20px;
-    font-weight: 700;
-    font-size: 15px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
+    background: var(--primary); color: #fff; padding: 14px 20px; font-weight: 700;
+    font-size: 15px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
   }
-  .result-header .pill {
-    font-size: 11px;
-    background: rgba(255,255,255,0.2);
-    padding: 3px 10px;
-    border-radius: 999px;
-    font-weight: 600;
-  }
+  .result-header .pill { font-size: 11px; background: rgba(255,255,255,0.2); padding: 3px 10px; border-radius: 999px; }
   .result-body { padding: 20px; }
-  .section-title {
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--primary);
-    background: #eff6ff;
-    padding: 8px 12px;
-    border-radius: 6px;
-    margin: 16px 0 8px;
-    letter-spacing: 0.3px;
-  }
+  .section-title { font-size: 13px; font-weight: 700; color: var(--primary); background: #eff6ff; padding: 8px 12px; border-radius: 6px; margin: 16px 0 8px; }
   .section-title:first-child { margin-top: 0; }
-  .kv {
-    display: grid;
-    grid-template-columns: 180px 1fr;
-    gap: 8px 16px;
-    padding: 8px 0;
-    border-bottom: 1px dashed var(--border);
-    font-size: 14px;
-  }
+  .kv { display: grid; grid-template-columns: 160px 1fr; gap: 8px; padding: 8px 0; border-bottom: 1px dashed var(--border); font-size: 14px; }
   .kv:last-child { border-bottom: none; }
-  .kv .k {
-    color: var(--muted);
-    font-weight: 600;
-    font-size: 13px;
-  }
-  .kv .v {
-    color: var(--text);
-    word-break: break-word;
-  }
-  .empty {
-    color: var(--muted);
-    font-style: italic;
-    font-size: 13px;
-    padding: 8px 0;
-  }
-
-  pre {
-    background: #0f172a;
-    color: #e2e8f0;
-    padding: 16px;
-    border-radius: 10px;
-    overflow: auto;
-    font-size: 12px;
-    max-height: 400px;
-    margin: 12px 0 0;
-    line-height: 1.5;
-    display: none;
-  }
+  .kv .k { color: var(--muted); font-weight: 600; font-size: 13px; }
+  .kv .v { color: var(--text); word-break: break-word; }
+  .empty { color: var(--muted); font-style: italic; font-size: 13px; padding: 8px 0; }
+  pre { background: #0f172a; color: #e2e8f0; padding: 16px; border-radius: 10px; overflow: auto; font-size: 12px; max-height: 400px; margin: 12px 0 0; display: none; }
   pre.show { display: block; }
-  .toggle-raw {
-    background: transparent;
-    border: none;
-    color: var(--accent);
-    cursor: pointer;
-    font-size: 12px;
-    padding: 6px 0;
-    font-weight: 600;
-  }
-  .toggle-raw:hover { text-decoration: underline; }
-
-  .hasil-list {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    margin-top: 12px;
-  }
-  .hasil-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 10px 14px;
-    background: #f8fafc;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    font-size: 14px;
-    cursor: pointer;
-    transition: all 0.15s;
-  }
-  .hasil-item:hover {
-    background: #eff6ff;
-    border-color: var(--accent);
-  }
-  .hasil-item.selected {
-    background: #dbeafe;
-    border-color: var(--primary);
-    font-weight: 600;
-  }
-  .hasil-item .idx {
-    font-size: 11px;
-    color: var(--muted);
-    background: #e2e8f0;
-    padding: 2px 8px;
-    border-radius: 999px;
-    margin-right: 10px;
-  }
-  .hasil-item .nama { flex: 1; }
-
-  .captcha-box {
-    display: flex;
-    gap: 12px;
-    align-items: center;
-    padding: 12px;
-    background: #f8fafc;
-    border-radius: 8px;
-    margin-bottom: 12px;
-  }
-  .captcha-box .code {
-    font-family: monospace;
-    font-size: 22px;
-    font-weight: 700;
-    letter-spacing: 4px;
-    color: var(--primary);
-    background: #fff;
-    padding: 8px 16px;
-    border-radius: 6px;
-    border: 1px solid var(--border);
-  }
-  .captcha-box .info {
-    font-size: 12px;
-    color: var(--muted);
-    flex: 1;
-  }
-
-  .footer {
-    text-align: center;
-    padding: 24px 0;
-    color: var(--muted);
-    font-size: 12px;
-    margin-top: 40px;
-    border-top: 1px solid var(--border);
-  }
-  .footer strong { color: var(--primary); }
-
-  @media (max-width: 600px) {
-    .kv { grid-template-columns: 1fr; gap: 2px; }
-    .kv .k { font-size: 12px; }
-    .result-header { font-size: 14px; }
-    .tabs { overflow-x: auto; }
-  }
+  .toggle-raw { background: transparent; border: none; color: var(--accent); cursor: pointer; font-size: 12px; padding: 6px 0; font-weight: 600; }
+  .hasil-list { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; display: none; }
+  .hasil-list.show { display: flex; }
+  .hasil-item { display: flex; align-items: center; padding: 10px 14px; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; cursor: pointer; }
+  .hasil-item:hover { background: #eff6ff; border-color: var(--accent); }
+  .hasil-item.selected { background: #dbeafe; border-color: var(--primary); font-weight: 600; }
+  .hasil-item .idx { font-size: 11px; color: var(--muted); background: #e2e8f0; padding: 2px 8px; border-radius: 999px; margin-right: 10px; }
+  @media (max-width: 600px) { .kv { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -363,150 +99,48 @@
   <span class="creator">by NightStrom404</span>
 </header>
 
-<div class="tabs">
-  <button class="tab active" onclick="switchTab('auto', this)">⚡ Full Otomatis</button>
-  <button class="tab" onclick="switchTab('manual', this)">🔧 Step-by-Step</button>
+<div class="card">
+  <h2>Cari Dokter <span class="badge">tanpa captcha manual</span></h2>
+  <div class="row">
+    <input id="autoNama" placeholder="Nama dokter (contoh: diki)" style="flex:1;min-width:200px">
+    <select id="autoProfesi">
+      <option value="1100">Dokter</option>
+      <option value="3106">Dokter Spesialis Urologi</option>
+    </select>
+    <input id="autoPilih" type="number" min="0" value="0" title="0 = hasil pertama">
+    <button id="autoBtn" onclick="autoSearch()">Cari & Ambil Semua</button>
+  </div>
+  
+  <div id="autoStatus" class="status"></div>
+
+  <!-- Daftar Hasil Pencarian -->
+  <div id="autoHasil" class="hasil-list"></div>
+
+  <!-- Foto Profil -->
+  <div id="autoFotoWrap" class="foto-wrap">
+    <img id="autoFoto" alt="Foto Profil">
+  </div>
+
+  <!-- Kartu Hasil Render -->
+  <div id="autoResult" class="result-card">
+    <div class="result-header">
+      <span id="autoResultName">-</span>
+      <span class="pill" id="autoResultPill">-</span>
+    </div>
+    <div class="result-body" id="autoResultBody"></div>
+  </div>
+
+  <button class="toggle-raw" onclick="document.getElementById('autoRaw').classList.toggle('show')">▼ Lihat JSON mentah</button>
+  <pre id="autoRaw"></pre>
 </div>
 
-<!-- ============================================
-     PANEL AUTO
-============================================ -->
-<div id="panel-auto" class="panel active">
-
-  <div class="card">
-    <h2>Cari Dokter <span class="badge">tanpa captcha manual</span></h2>
-    <div class="row">
-      <input id="autoNama" placeholder="Nama dokter (contoh: diki)" style="flex:1;min-width:200px">
-      <select id="autoProfesi">
-        <option value="1100">Dokter</option>
-        <option value="3106">Dokter Spesialis Urologi</option>
-      </select>
-      <input id="autoPilih" type="number" min="0" value="0" placeholder="Index hasil" title="0 = hasil pertama">
-      <button id="autoBtn" onclick="autoSearch()">Cari & Ambil Semua</button>
-    </div>
-    <div id="autoStatus" class="status"></div>
-
-    <div id="autoHasil" class="hasil-list" style="display:none"></div>
-
-    <div id="autoFotoWrap" class="foto-wrap">
-      <img id="autoFoto" alt="Foto Profil">
-    </div>
-
-    <div id="autoResult" class="result-card">
-      <div class="result-header">
-        <span id="autoResultName">-</span>
-        <span class="pill" id="autoResultPill">-</span>
-      </div>
-      <div class="result-body" id="autoResultBody"></div>
-    </div>
-
-    <button class="toggle-raw" onclick="toggleRaw('autoRaw')">▼ Lihat JSON mentah</button>
-    <pre id="autoRaw"></pre>
-  </div>
-
-</div>
-
-<!-- ============================================
-     PANEL MANUAL
-============================================ -->
-<div id="panel-manual" class="panel">
-
-  <!-- Step 1: Captcha Search -->
-  <div class="card">
-    <h2>1. Bypass Captcha Pencarian</h2>
-    <div class="row">
-      <button onclick="getCaptcha('search')">Ambil Captcha Search</button>
-    </div>
-    <div id="capSearchBox" class="captcha-box" style="display:none">
-      <span class="code" id="capSearchCode">-</span>
-      <span class="info" id="capSearchInfo"></span>
-    </div>
-    <div id="capSearchStatus" class="status"></div>
-  </div>
-
-  <!-- Step 2: Search -->
-  <div class="card">
-    <h2>2. Cari Dokter</h2>
-    <div class="row">
-      <input id="mNama" placeholder="Nama dokter" style="flex:1;min-width:180px">
-      <select id="mProfesi">
-        <option value="1100">Dokter</option>
-        <option value="3106">Dokter Spesialis Urologi</option>
-      </select>
-      <input id="mCaptchaSearch" placeholder="Captcha" style="width:130px">
-      <button onclick="manualSearch()">Cari</button>
-    </div>
-    <div id="mSearchStatus" class="status"></div>
-    <div id="mHasil" class="hasil-list" style="display:none"></div>
-    <button class="toggle-raw" onclick="toggleRaw('mSearchRaw')" style="display:none" id="mSearchRawBtn">▼ JSON</button>
-    <pre id="mSearchRaw"></pre>
-  </div>
-
-  <!-- Step 3: Captcha Detail -->
-  <div class="card">
-    <h2>3. Bypass Captcha Detail</h2>
-    <div class="row">
-      <button onclick="getCaptcha('detail')">Ambil Captcha Detail</button>
-    </div>
-    <div id="capDetailBox" class="captcha-box" style="display:none">
-      <span class="code" id="capDetailCode">-</span>
-      <span class="info" id="capDetailInfo"></span>
-    </div>
-    <div id="capDetailStatus" class="status"></div>
-  </div>
-
-  <!-- Step 4: Detail -->
-  <div class="card">
-    <h2>4. Ambil Detail Dokter</h2>
-    <div class="row">
-      <input id="mDetailId" placeholder="ID dokter (klik hasil di step 2)" style="flex:1">
-      <input id="mCaptchaDetail" placeholder="Captcha detail" style="width:130px">
-      <button onclick="manualDetail()">Ambil Detail</button>
-    </div>
-    <div id="mDetailStatus" class="status"></div>
-    <div id="mDetailResult" class="result-card"></div>
-    <button class="toggle-raw" onclick="toggleRaw('mDetailRaw')" style="display:none" id="mDetailRawBtn">▼ JSON</button>
-    <pre id="mDetailRaw"></pre>
-  </div>
-
-  <!-- Step 5: SDMK -->
-  <div class="card">
-    <h2>5. Ambil Profil SDMK</h2>
-    <div class="row">
-      <input id="mStr" placeholder="Nomor STR (otomatis terisi dari step 4)" style="flex:1">
-      <button onclick="manualSdmk()">Ambil SDMK</button>
-    </div>
-    <div id="mSdmkStatus" class="status"></div>
-    <div id="mFotoWrap" class="foto-wrap">
-      <img id="mFoto" alt="Foto SDMK">
-    </div>
-    <div id="mSdmkResult" class="result-card"></div>
-    <button class="toggle-raw" onclick="toggleRaw('mSdmkRaw')" style="display:none" id="mSdmkRawBtn">▼ JSON</button>
-    <pre id="mSdmkRaw"></pre>
-  </div>
-
-</div>
-
-<div class="footer">
-  Dibuat oleh <strong>NightStrom404</strong> · API ini hanya untuk keperluan edukasi
+<div style="text-align:center; padding: 24px 0; color: #64748b; font-size: 12px; margin-top: 40px; border-top: 1px solid #e2e8f0;">
+  Dibuat oleh <strong style="color: #0d47a1;">NightStrom404</strong> · API ini hanya untuk keperluan edukasi
 </div>
 
 <script>
-// ==========================================
-// TAB SWITCHER
-// ==========================================
-function switchTab(name, btn) {
-  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-  btn.classList.add('active');
-  document.getElementById('panel-' + name).classList.add('active');
-}
-
-// ==========================================
-// HELPERS
-// ==========================================
-function setStatus(id, type, msg) {
-  const el = document.getElementById(id);
+function setStatus(type, msg) {
+  const el = document.getElementById('autoStatus');
   el.className = 'status show ' + type;
   if (type === 'loading') {
     el.innerHTML = `<span class="spinner"></span>${msg}`;
@@ -514,19 +148,13 @@ function setStatus(id, type, msg) {
     el.textContent = msg;
   }
 }
-function clearStatus(id) {
-  const el = document.getElementById(id);
-  el.className = 'status';
-  el.textContent = '';
-}
-function toggleRaw(id) {
-  const el = document.getElementById(id);
-  el.classList.toggle('show');
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
 function buildResultHTML(detailKki, sdmk) {
   let html = '';
-
   const renderSection = (title, obj) => {
     if (!obj || Object.keys(obj).length === 0) {
       return `<div class="section-title">${title}</div><div class="empty">Data tidak tersedia</div>`;
@@ -537,294 +165,95 @@ function buildResultHTML(detailKki, sdmk) {
     }
     return s;
   };
-
   html += renderSection('DATA KKI', detailKki);
   html += renderSection('PROFIL SDMK (SATUSEHAT)', sdmk);
   return html;
 }
 
-function escapeHtml(s) {
-  return String(s).replace(/[&<>"']/g, c => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-  }[c]));
-}
-
-function renderHasilList(containerId, results, onPick) {
-  const el = document.getElementById(containerId);
+function renderHasilList(results, currentPilih) {
+  const el = document.getElementById('autoHasil');
   if (!results || results.length === 0) {
-    el.style.display = 'none';
+    el.classList.remove('show');
     return;
   }
-  el.style.display = 'flex';
   el.innerHTML = '';
+  el.classList.add('show');
+  
   results.forEach((r, i) => {
     const item = document.createElement('div');
-    item.className = 'hasil-item';
+    item.className = 'hasil-item' + (i === currentPilih ? ' selected' : '');
     item.innerHTML = `<span class="idx">${i}</span><span class="nama">${escapeHtml(r.nama)}</span>`;
-    item.onclick = () => onPick(i, r, item);
+    item.onclick = () => {
+      document.getElementById('autoPilih').value = i;
+      autoSearch(); // Fetch ulang dengan index baru
+    };
     el.appendChild(item);
   });
 }
 
-// ==========================================
-// AUTO MODE
-// ==========================================
 async function autoSearch() {
   const nama = document.getElementById('autoNama').value.trim();
   const profesi = document.getElementById('autoProfesi').value;
   const pilih = document.getElementById('autoPilih').value || 0;
+  
   if (!nama) {
-    setStatus('autoStatus', 'warn', 'Masukkan nama dokter dulu.');
+    setStatus('warn', 'Masukkan nama dokter dulu.');
     return;
   }
 
   const btn = document.getElementById('autoBtn');
   btn.disabled = true;
   btn.textContent = 'Memproses...';
-  setStatus('autoStatus', 'loading', 'Mengambil captcha, OCR, search, detail, SDMK... (bisa 20-50 detik)');
+  setStatus('loading', 'Mengambil captcha, OCR, search, detail, SDMK... (20-50 detik)');
+  
   document.getElementById('autoResult').classList.remove('show');
   document.getElementById('autoFotoWrap').classList.remove('show');
-  document.getElementById('autoHasil').style.display = 'none';
+  document.getElementById('autoHasil').classList.remove('show');
   document.getElementById('autoRaw').classList.remove('show');
 
   try {
     const r = await fetch(`/api/auto?nama=${encodeURIComponent(nama)}&profesi=${profesi}&pilih=${pilih}`);
-    const json = await r.json();
+    
+    // CEK JIKA SERVER VERCEL CRASH (Teks HTML, bukan JSON)
+    const text = await r.text();
+    let json;
+    try {
+      json = JSON.parse(text);
+    } catch (err) {
+      throw new Error("Server Vercel Crash/Timeout: " + text.substring(0, 100) + "...");
+    }
 
-    if (!json || json.error) {
-      setStatus('autoStatus', 'error', '❌ ' + (json && json.error ? json.error : 'Gagal'));
+    if (json.error) {
+      setStatus('error', '❌ ' + json.error);
       return;
     }
 
-    // hasil list
-    renderHasilList('autoHasil', json.semua_hasil, (i) => {
-      document.getElementById('autoPilih').value = i;
-      autoSearch();
-    });
+    renderHasilList(json.semua_hasil, parseInt(pilih));
 
-    // foto
     if (json.foto_base64) {
       document.getElementById('autoFoto').src = 'data:image/jpeg;base64,' + json.foto_base64;
       document.getElementById('autoFotoWrap').classList.add('show');
     }
 
-    // result card
     document.getElementById('autoResultName').textContent = json.detail_kki.nama || json.selected.nama;
     document.getElementById('autoResultPill').textContent = `STR: ${json.str || '-'}`;
     document.getElementById('autoResultBody').innerHTML = buildResultHTML(json.detail_kki, json.sdmk);
     document.getElementById('autoResult').classList.add('show');
 
-    // raw
     document.getElementById('autoRaw').textContent = JSON.stringify(json, null, 2);
 
-    setStatus('autoStatus', 'success', `✓ Selesai. ${json.total_hasil} hasil ditemukan, dipilih index ${pilih}: ${json.selected.nama}`);
+    setStatus('success', `✓ Selesai. ${json.total_hasil} hasil ditemukan, dipilih index ${pilih}: ${json.selected.nama}`);
   } catch (e) {
-    setStatus('autoStatus', 'error', '❌ ' + e.message);
+    setStatus('error', '❌ ' + e.message);
   } finally {
     btn.disabled = false;
     btn.textContent = 'Cari & Ambil Semua';
   }
 }
 
-// ==========================================
-// MANUAL MODE
-// ==========================================
-async function getCaptcha(type) {
-  const statusId = type === 'detail' ? 'capDetailStatus' : 'capSearchStatus';
-  const boxId = type === 'detail' ? 'capDetailBox' : 'capSearchBox';
-  const codeId = type === 'detail' ? 'capDetailCode' : 'capSearchCode';
-  const infoId = type === 'detail' ? 'capDetailInfo' : 'capSearchInfo';
-  const inputId = type === 'detail' ? 'mCaptchaDetail' : 'mCaptchaSearch';
-
-  setStatus(statusId, 'loading', `OCR captcha ${type}...`);
-  document.getElementById(boxId).style.display = 'none';
-
-  try {
-    const r = await fetch(`/api/bypass-captcha?type=${type}`);
-    const json = await r.json();
-
-    if (json.error) {
-      setStatus(statusId, 'error', '❌ ' + json.error);
-      return;
-    }
-
-    document.getElementById(codeId).textContent = json.captcha;
-    document.getElementById(infoId).textContent = `Captcha ${json.type} berhasil dibaca. Klik untuk pakai.`;
-    document.getElementById(boxId).style.display = 'flex';
-
-    // isi otomatis ke input
-    document.getElementById(inputId).value = json.captcha;
-
-    // klik box → copy
-    document.getElementById(boxId).onclick = () => {
-      document.getElementById(inputId).value = json.captcha;
-      navigator.clipboard && navigator.clipboard.writeText(json.captcha);
-      setStatus(statusId, 'success', '✓ Captcha disalin & diisi otomatis.');
-    };
-
-    setStatus(statusId, 'success', `✓ Captcha berhasil dibaca: ${json.captcha}`);
-  } catch (e) {
-    setStatus(statusId, 'error', '❌ ' + e.message);
-  }
-}
-
-async function manualSearch() {
-  const nama = document.getElementById('mNama').value.trim();
-  const profesi = document.getElementById('mProfesi').value;
-  const captcha = document.getElementById('mCaptchaSearch').value.trim();
-  if (!nama || !captcha) {
-    setStatus('mSearchStatus', 'warn', 'Isi nama & captcha dulu.');
-    return;
-  }
-
-  setStatus('mSearchStatus', 'loading', 'Mencari dokter...');
-  document.getElementById('mHasil').style.display = 'none';
-  document.getElementById('mSearchRaw').classList.remove('show');
-  document.getElementById('mSearchRawBtn').style.display = 'none';
-
-  try {
-    const r = await fetch('/api/search', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ nama, profesi, captcha }),
-    });
-    const json = await r.json();
-
-    if (json.error) {
-      setStatus('mSearchStatus', 'error', '❌ ' + json.error);
-      return;
-    }
-
-    renderHasilList('mHasil', json.results, (i, item, el) => {
-      document.querySelectorAll('#mHasil .hasil-item').forEach(x => x.classList.remove('selected'));
-      el.classList.add('selected');
-      document.getElementById('mDetailId').value = item.id;
-    });
-
-    document.getElementById('mSearchRaw').textContent = JSON.stringify(json, null, 2);
-    document.getElementById('mSearchRawBtn').style.display = 'inline-block';
-
-    setStatus('mSearchStatus', 'success', `✓ ${json.total} hasil ditemukan. Klik salah satu untuk pilih ID.`);
-  } catch (e) {
-    setStatus('mSearchStatus', 'error', '❌ ' + e.message);
-  }
-}
-
-async function manualDetail() {
-  const id = document.getElementById('mDetailId').value.trim();
-  const captcha = document.getElementById('mCaptchaDetail').value.trim();
-  if (!id || !captcha) {
-    setStatus('mDetailStatus', 'warn', 'Isi ID & captcha detail dulu.');
-    return;
-  }
-
-  setStatus('mDetailStatus', 'loading', 'Mengambil detail...');
-  document.getElementById('mDetailResult').classList.remove('show');
-  document.getElementById('mDetailRaw').classList.remove('show');
-  document.getElementById('mDetailRawBtn').style.display = 'none';
-
-  try {
-    const r = await fetch('/api/detail', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ id, captcha }),
-    });
-    const json = await r.json();
-
-    if (json.error) {
-      setStatus('mDetailStatus', 'error', '❌ ' + json.error);
-      return;
-    }
-
-    const d = json.detail;
-    const card = document.getElementById('mDetailResult');
-    card.innerHTML = `
-      <div class="result-header">
-        <span>${escapeHtml(d.nama || 'Dokter')}</span>
-        <span class="pill">${escapeHtml(d['Nomor STR'] || d['No. STR'] || '-')}</span>
-      </div>
-      <div class="result-body">${buildResultHTML(d, null)}</div>
-    `;
-    card.classList.add('show');
-
-    // isi STR otomatis ke step 5
-    const str = d['Nomor STR'] || d['No. STR'] || d.no_str || '';
-    if (str) document.getElementById('mStr').value = str;
-
-    document.getElementById('mDetailRaw').textContent = JSON.stringify(json, null, 2);
-    document.getElementById('mDetailRawBtn').style.display = 'inline-block';
-
-    setStatus('mDetailStatus', 'success', `✓ Detail diambil. STR: ${str || '-'}`);
-  } catch (e) {
-    setStatus('mDetailStatus', 'error', '❌ ' + e.message);
-  }
-}
-
-async function manualSdmk() {
-  const str = document.getElementById('mStr').value.trim();
-  if (!str) {
-    setStatus('mSdmkStatus', 'warn', 'Isi nomor STR dulu.');
-    return;
-  }
-
-  setStatus('mSdmkStatus', 'loading', 'Mengambil profil SDMK...');
-  document.getElementById('mSdmkResult').classList.remove('show');
-  document.getElementById('mFotoWrap').classList.remove('show');
-  document.getElementById('mSdmkRaw').classList.remove('show');
-  document.getElementById('mSdmkRawBtn').style.display = 'none';
-
-  try {
-    const r = await fetch(`/api/sdmk?str=${encodeURIComponent(str)}`);
-    const json = await r.json();
-
-    if (json.error) {
-      setStatus('mSdmkStatus', 'error', '❌ ' + json.error);
-      return;
-    }
-
-    // foto
-    if (json.foto_base64) {
-      document.getElementById('mFoto').src = 'data:image/jpeg;base64,' + json.foto_base64;
-      document.getElementById('mFotoWrap').classList.add('show');
-    }
-
-    // card
-    const card = document.getElementById('mSdmkResult');
-    card.innerHTML = `
-      <div class="result-header">
-        <span>${escapeHtml(json.data && json.data.nama || 'SDMK')}</span>
-        <span class="pill">${escapeHtml(str)}</span>
-      </div>
-      <div class="result-body">${buildResultHTML(null, json.data)}</div>
-    `;
-    card.classList.add('show');
-
-    document.getElementById('mSdmkRaw').textContent = JSON.stringify(json, null, 2);
-    document.getElementById('mSdmkRawBtn').style.display = 'inline-block';
-
-    setStatus('mSdmkStatus', 'success', `✓ Profil SDMK diambil.`);
-  } catch (e) {
-    setStatus('mSdmkStatus', 'error', '❌ ' + e.message);
-  }
-}
-
-// ==========================================
-// ENTER KEY SHORTCUT
-// ==========================================
-document.addEventListener('DOMContentLoaded', () => {
-  const bind = (id, fn) => {
-    const el = document.getElementById(id);
-    if (el) el.addEventListener('keydown', e => { if (e.key === 'Enter') fn(); });
-  };
-  bind('autoNama', autoSearch);
-  bind('autoPilih', autoSearch);
-  bind('mNama', manualSearch);
-  bind('mCaptchaSearch', manualSearch);
-  bind('mDetailId', manualDetail);
-  bind('mCaptchaDetail', manualDetail);
-  bind('mStr', manualSdmk);
-});
+// Bind Enter key
+document.getElementById('autoNama').addEventListener('keydown', e => { if (e.key === 'Enter') autoSearch(); });
+document.getElementById('autoPilih').addEventListener('keydown', e => { if (e.key === 'Enter') autoSearch(); });
 </script>
-
 </body>
 </html>
