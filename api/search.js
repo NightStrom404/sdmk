@@ -1,61 +1,63 @@
 // api/search.js
-// Endpoint pencarian dokter KKI. Creator: NightStrom404
 const { KKI_BASE, KKI_HEADERS, createSession, sendJson, extractIdFromHtml } = require('./_lib');
+const { createWorker } = require('tesseract.js');
 
-const PROFESI_LIST = [
-  { nama: 'Dokter', kode: '1100' },
-  { nama: 'Dokter Spesialis Urologi', kode: '3106' },
-];
+let workerPromise = null;
+async function getWorker() {
+  if (!workerPromise) workerPromise = createWorker('eng', 1, { workerBlobURL: false, logger: () => {} });
+  return workerPromise;
+}
+async function ocr(buf) {
+  const w = await getWorker();
+  const { data } = await w.recognize(buf);
+  return (data.text || '').replace(/[^A-Za-z0-9]/g, '');
+}
 
 module.exports = async (req, res) => {
   if (req.method === 'OPTIONS') return sendJson(res, 200, {});
-  if (req.method !== 'POST' && req.method !== 'GET') {
-    return sendJson(res, 405, { creator: 'NightStrom404', error: 'Method not allowed' });
-  }
-
+  
   const nama = (req.query.nama || (req.body && req.body.nama) || '').trim();
   const profesi = (req.query.profesi || (req.body && req.body.profesi) || '1100').toString();
-  const captcha = (req.query.captcha || (req.body && req.body.captcha) || '').toString();
-
   if (!nama) return sendJson(res, 400, { creator: 'NightStrom404', error: 'Parameter "nama" wajib diisi.' });
-  if (!captcha) return sendJson(res, 400, { creator: 'NightStrom404', error: 'Parameter "captcha" wajib diisi. Ambil dulu via /api/bypass-captcha?type=search.' });
 
   try {
-    const s = createSession();
+    const session = createSession();
+    let captcha = '';
+    
+    // OCR Captcha Pencarian (max 5x coba)
+    for (let i = 0; i < 5; i++) {
+      const r = await session.get(KKI_BASE + '/cek_dokter/refresh_captcha', { headers: KKI_HEADERS });
+      if (r.status === 200 && r.data.captcha) {
+        const buf = Buffer.from(r.data.captcha.split(',')[1], 'base64');
+        captcha = await ocr(buf);
+        if (captcha.length >= 3) break;
+      }
+    }
+    if (!captcha) return sendJson(res, 502, { creator: 'NightStrom404', error: 'OCR captcha gagal.' });
+
     const body = new URLSearchParams({
-      draw: '1',
-      'columns[0][data]': '0', 'columns[0][name]': '', 'columns[0][searchable]': 'true', 'columns[0][orderable]': 'true', 'columns[0][search][value]': '', 'columns[0][search][regex]': 'false',
-      'columns[1][data]': '1', 'columns[1][name]': '', 'columns[1][searchable]': 'true', 'columns[1][orderable]': 'true', 'columns[1][search][value]': '', 'columns[1][search][regex]': 'false',
-      'columns[2][data]': '2', 'columns[2][name]': '', 'columns[2][searchable]': 'true', 'columns[2][orderable]': 'true', 'columns[2][search][value]': '', 'columns[2][search][regex]': 'false',
-      'order[0][column]': '0', 'order[0][dir]': 'asc',
-      start: '0',
-      length: '100', // <-- diperbesar, bukan mentok 10
-      'search[value]': '', 'search[regex]': 'false',
+      draw: '1', start: '0', length: '100',
+      'columns[0][data]': '0', 'columns[1][data]': '1', 'columns[2][data]': '2',
       nama, jenis: '1', tipe: 'nama', profesi, captcha,
     }).toString();
 
-    const r = await s.post(KKI_BASE + '/cek_dokter/search', body, {
+    const r = await session.post(KKI_BASE + '/cek_dokter/search', body, {
       headers: { ...KKI_HEADERS, 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' },
     });
 
     if (r.status !== 200 || !r.data || !Array.isArray(r.data.data)) {
-      return sendJson(res, 502, { creator: 'NightStrom404', error: 'Gagal mengambil data dari sumber.', raw: r.data || null });
+      return sendJson(res, 502, { creator: 'NightStrom404', error: 'Gagal mencari data. Captcha mungkin salah.' });
     }
 
-    const hasil = [];
+    const results = [];
     for (const item of r.data.data) {
       if (Array.isArray(item) && item.length >= 3) {
         const id = extractIdFromHtml(item[2]);
-        if (id) hasil.push({ nama: item[1], id });
+        if (id) results.push({ nama: item[1], id });
       }
     }
 
-    return sendJson(res, 200, {
-      creator: 'NightStrom404',
-      total: hasil.length,
-      profesi,
-      results: hasil,
-    });
+    return sendJson(res, 200, { creator: 'NightStrom404', total: results.length, results });
   } catch (e) {
     return sendJson(res, 500, { creator: 'NightStrom404', error: e.message });
   }
